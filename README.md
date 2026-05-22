@@ -1,194 +1,67 @@
 # Network Traffic Anomaly Detection using Autoencoder
 
-This project detects anomalous network traffic using an Autoencoder Neural Network.
+An AI-based cybersecurity project that detects anomalous network traffic using an Autoencoder Neural Network built with PyTorch.
 
-The autoencoder is trained on normal network traffic. After training, it reconstructs traffic samples. If the reconstruction error is high, the sample is classified as anomalous.
+The system learns normal network behavior from the NSL-KDD dataset and identifies suspicious traffic using reconstruction error analysis. The project also includes an interactive Streamlit dashboard for training, evaluation, visualization, and real-time CSV traffic analysis.
 
 ---
 
-## Dataset
+# Project Overview
+
+Traditional cybersecurity systems struggle to detect unknown or evolving attacks using rule-based methods alone. This project applies unsupervised deep learning to anomaly detection by training an autoencoder only on normal traffic.
+
+After training:
+- Normal traffic is reconstructed with low error
+- Suspicious traffic produces higher reconstruction error
+- A threshold is used to classify traffic as Normal or Anomaly
+
+The system also explains anomalous predictions using feature-level reconstruction error heatmaps.
+
+---
+
+# Features
+
+## Autoencoder-Based Anomaly Detection
+- PyTorch autoencoder neural network
+- Learns normal traffic behavior
+- Detects anomalies using reconstruction error
+
+## Data Preprocessing
+- One-hot encoding for categorical features
+- Standard scaling for numeric features
+- Automatic preprocessing pipeline saving/loading
+
+## Evaluation Metrics
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion matrix
+
+## Visualization
+- Training loss graph
+- Reconstruction error distribution
+- Feature correlation heatmap
+- Confusion matrix visualization
+- Per-feature anomaly heatmaps
+
+## Interactive Streamlit Dashboard
+- Train/retrain model
+- Load previously trained model
+- Evaluate dataset samples
+- Upload custom network traffic CSV files
+- Detect anomalous records
+- Download detected anomalies
+- Visual anomaly analysis
+
+---
+
+# Dataset
 
 This project uses the NSL-KDD dataset.
 
-Default files:
+Default dataset files:
 
 ```text
 KDDTrain+_20Percent.txt
 KDDTest+.txt
-```
-
-The 20% training file is used to make training faster on normal laptops.
-
----
-
-## Project Flow
-
-```text
-Dataset
-→ Preprocessing
-→ Train autoencoder on normal traffic
-→ Calculate reconstruction error
-→ Set threshold
-→ Predict normal/anomaly
-→ Generate graphs and metrics
-```
-
----
-
-## Project Structure
-
-```text
-network-autoencoder-anomaly-detection/
-│
-├── data/
-├── src/
-│   ├── preprocess.py
-│   └── model.py
-├── results/
-├── models/
-├── download_dataset.py
-├── train.py
-├── predict_sample.py
-├── requirements.txt
-└── README.md
-```
-
----
-
-## Installation
-
-Create a virtual environment:
-
-```bash
-python -m venv venv
-```
-
-Activate it on Windows PowerShell:
-
-```bash
-venv\Scripts\Activate.ps1
-```
-
-If activation is blocked:
-
-```bash
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-```
-
-Then activate again:
-
-```bash
-venv\Scripts\Activate.ps1
-```
-
-Install requirements:
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## Download Dataset
-
-Run:
-
-```bash
-python download_dataset.py
-```
-
----
-
-## Train the Model
-
-Run:
-
-```bash
-python train.py
-```
-
----
-
-## Predict One Sample
-
-After training:
-
-```bash
-python predict_sample.py
-```
-
----
-
-## Outputs
-
-After training, the project creates:
-
-```text
-models/autoencoder.pth
-results/training_loss.png
-results/reconstruction_error_distribution.png
-results/confusion_matrix.png
-results/feature_correlation_heatmap.png
-results/metrics.csv
-results/reconstruction_errors.csv
-```
-
----
-
-## Results to Show
-
-Use these in your report or presentation:
-
-1. Training loss curve
-2. Reconstruction error distribution
-3. Confusion matrix
-4. Feature correlation heatmap
-5. Accuracy, precision, recall, and F1-score
-
----
-
-## Main ML Concepts
-
-### Autoencoder
-
-A neural network that tries to reconstruct its input.
-
-### Reconstruction Error
-
-The difference between the original input and the reconstructed output.
-
-### Threshold
-
-The cutoff used to decide whether a sample is normal or anomalous.
-
-In this project:
-
-```text
-threshold = 95th percentile of normal training reconstruction errors
-```
-
-### Decision Rule
-
-```text
-if reconstruction_error > threshold:
-    anomaly
-else:
-    normal
-```
-
----
-
-## Suggested Explanation
-
-This project trains an autoencoder on normal network traffic only. The model learns the structure of normal behavior. When attack traffic is passed into the model, it usually produces a higher reconstruction error because the pattern is different from what the model learned. A threshold is then used to classify each sample as normal or anomalous.
-
----
-
-## Future Improvements
-
-- Use the full KDDTrain+ dataset
-- Try different thresholds
-- Compare with Random Forest or SVM
-- Add a Streamlit dashboard
-- Add per-feature anomaly contribution
-- Use CICIDS2017 for a more modern dataset
